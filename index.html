@@ -134,4 +134,257 @@
         .edu-list li {
             margin-bottom: 8px;
             padding-left: 12px;
-            border-left: 3px solid var(--primary
+            border-left: 3px solid var(--primary-color);
+        }
+        .edu-list li:last-child {
+            margin-bottom: 0;
+        }
+        .edu-sub {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--subtext-color);
+        }
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 6px;
+        }
+        .skill-tag {
+            background: var(--chip-bg);
+            color: var(--chip-text);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* แถบปุ่มกรองหมวดหมู่เดิม */
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            padding: 8px 18px;
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--text-color);
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary-color);
+            color: #ffffff;
+            border-color: var(--primary-color);
+        }
+
+        /* การ์ดใบประกาศเดิม */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+        }
+        .card img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            border-bottom: 1px solid var(--border-color);
+            background-color: #e2e8f0;
+        }
+        .card-body {
+            padding: 18px;
+        }
+        .badge {
+            display: inline-block;
+            background: var(--chip-bg);
+            color: var(--chip-text);
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+        }
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .card-desc {
+            font-size: 0.9rem;
+            color: var(--subtext-color);
+        }
+
+        /* หน้าต่างขยายรูปเต็มจอเดิม */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.85);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .modal img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 8px;
+        }
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 35px;
+            color: #fff;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        @media (max-width: 600px) {
+            .header-left {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- ส่วนหัวเดิม + รูปโปรไฟล์ -->
+    <header>
+        <div class="header-left">
+            <img src="me.jpg" alt="Nopphon Ruma" class="profile-pic">
+            <div class="header-title">
+                <h1>Nopphon Ruma (Bruce)</h1>
+                <p>4th-Year Information Technology Student | Udon Thani Rajabhat University</p>
+                <a href="https://github.com/Nopphon142" target="_blank" class="github-link">🔗 GitHub: github.com/Nopphon142</a>
+            </div>
+        </div>
+        <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">🌙 Dark Mode</button>
+    </header>
+
+    <!-- ส่วนเสริมข้อมูลโปรไฟล์: เป้าหมาย, การศึกษา, ทักษะ -->
+    <div class="info-grid">
+        <div class="info-box">
+            <h2>🚀 เป้าหมาย (Career Interest)</h2>
+            <p>มุ่งมั่นพัฒนาทักษะด้าน <strong>Web Developer</strong> เพื่อสร้างสรรค์เว็บไซต์และระบบงานที่ใช้งานง่ายและตอบโจทย์ผู้ใช้งานจริง</p>
+        </div>
+
+        <div class="info-box">
+            <h2>🎓 การศึกษา (Education)</h2>
+            <ul class="edu-list">
+                <li>
+                    <strong>มหาวิทยาลัยราชภัฏอุดรธานี</strong>
+                    <span class="edu-sub">คณะวิทยาศาสตร์ สาขาเทคโนโลยีสารสนเทศ</span>
+                </li>
+                <li>
+                    <strong>โรงเรียนบึงกาฬ</strong>
+                    <span class="edu-sub">ระดับมัธยมศึกษา</span>
+                </li>
+            </ul>
+        </div>
+
+        <div class="info-box">
+            <h2>💻 ทักษะ (Skills)</h2>
+            <div class="skill-tags">
+                <span class="skill-tag">PHP</span>
+                <span class="skill-tag">HTML</span>
+                <span class="skill-tag">CSS</span>
+                <span class="skill-tag">VS Code</span>
+                <span class="skill-tag">ChatGPT / Gemini</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ปุ่มกรองหมวดหมู่เดิม -->
+    <div class="filter-buttons">
+        <button class="filter-btn active" onclick="filterSelection('all', this)">ทั้งหมด (All)</button>
+        <button class="filter-btn" onclick="filterSelection('coding', this)">💻 ด้านเขียนโปรแกรม (Coding)</button>
+        <button class="filter-btn" onclick="filterSelection('activity', this)">🏆 กิจกรรมและแข่งขัน (Activities)</button>
+        <button class="filter-btn" onclick="filterSelection('training', this)">📚 อบรมสัมมนา (Training)</button>
+    </div>
+
+    <!-- พื้นที่แสดงการ์ดรูปใบประกาศเดิม -->
+    <div class="gallery">
+        <!-- ใบที่ 1 -->
+        <div class="card item training" onclick="openModal('Screenshot (395).png')">
+            <img src="Screenshot (395).png" alt="Networking Basics Certificate">
+            <div class="card-body">
+                <span class="badge">Training</span>
+                <h3 class="card-title">Networking Basics</h3>
+                <p class="card-desc">Cisco Networking Academy (Completed: 28 Sep 2026)</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- หน้าต่างขยายรูปเดิม -->
+<div class="modal" id="imageModal" onclick="closeModal()">
+    <span class="close-modal">&times;</span>
+    <img id="modalImg" src="" alt="Certificate Preview">
+</div>
+
+<script>
+    function toggleTheme() {
+        const body = document.body;
+        const btn = document.getElementById('themeBtn');
+        if (body.getAttribute('data-theme') === 'dark') {
+            body.removeAttribute('data-theme');
+            btn.innerHTML = '🌙 Dark Mode';
+        } else {
+            body.setAttribute('data-theme', 'dark');
+            btn.innerHTML = '☀️ Light Mode';
+        }
+    }
+
+    function filterSelection(category, btnElement) {
+        const items = document.getElementsByClassName('item');
+        const btns = document.getElementsByClassName('filter-btn');
+        
+        for (let b of btns) {
+            b.classList.remove('active');
+        }
+        btnElement.classList.add('active');
+
+        for (let i = 0; i < items.length; i++) {
+            if (category === 'all' || items[i].classList.contains(category)) {
+                items[i].style.display = 'block';
+            } else {
+                items[i].style.display = 'none';
+            }
+        }
+    }
+
+    function openModal(imgSrc) {
+        document.getElementById('modalImg').src = imgSrc;
+        document.getElementById('imageModal').style.display = 'flex';
+    }
+    function closeModal() {
+        document.getElementById('imageModal').style.display = 'none';
+    }
+</script>
+
+</body>
+</html>
