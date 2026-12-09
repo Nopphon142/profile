@@ -43,7 +43,7 @@
             margin: 0 auto;
         }
 
-        /* Header เดิม + รูปโปรไฟล์ + ช่องทางติดต่อ */
+        /* ส่วนหัว (Header) */
         header {
             display: flex;
             justify-content: space-between;
@@ -115,22 +115,22 @@
             border-color: var(--primary-color);
         }
 
-        /* แถบปุ่มกรองหมวดหมู่ (ย้ายมาอยู่ด้านบนสุดใต้เส้นคั่น) */
+        /* แถบปุ่มกรองหมวดหมู่ (อยู่ด้านบนสุดเหนือกล่องเป้าหมาย/การศึกษา/ทักษะ) */
         .filter-buttons {
             display: flex;
             gap: 10px;
-            margin-bottom: 25px;
+            margin-bottom: 24px;
             flex-wrap: wrap;
         }
         .filter-btn {
-            padding: 8px 18px;
+            padding: 9px 18px;
             border: 1px solid var(--border-color);
             background: var(--card-bg);
             color: var(--text-color);
             border-radius: 20px;
             cursor: pointer;
             font-size: 0.9rem;
-            font-weight: 500;
+            font-weight: 600;
             transition: all 0.2s;
         }
         .filter-btn.active, .filter-btn:hover {
@@ -246,7 +246,7 @@
             color: var(--subtext-color);
         }
 
-        /* หน้าต่างขยายรูปเต็มจอเดิม */
+        /* หน้าต่างขยายรูปเต็มจอ */
         .modal {
             display: none;
             position: fixed;
@@ -286,7 +286,7 @@
 <body>
 
 <div class="container">
-    <!-- ส่วนหัวเดิม + รูปโปรไฟล์ + ช่องทางติดต่อ -->
+    <!-- 1. ส่วนหัว + รูปโปรไฟล์ + ช่องทางติดต่อ -->
     <header>
         <div class="header-left">
             <img src="me.jpg" alt="Nopphon Ruma" class="profile-pic">
@@ -304,7 +304,7 @@
         <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">🌙 Dark Mode</button>
     </header>
 
-    <!-- แถบปุ่มกรองหมวดหมู่ (ย้ายขึ้นมาอยู่เหนือกล่องเป้าหมาย การศึกษา ทักษะ) -->
+    <!-- 2. แถบปุ่มกรองหมวดหมู่ (วางบนสุดเหนือกล่องเป้าหมาย/การศึกษา/ทักษะ) -->
     <div class="filter-buttons">
         <button class="filter-btn active" onclick="filterSelection('all', this)">ทั้งหมด (All)</button>
         <button class="filter-btn" onclick="filterSelection('coding', this)">💻 ด้านเขียนโปรแกรม (Coding)</button>
@@ -312,7 +312,7 @@
         <button class="filter-btn" onclick="filterSelection('training', this)">📚 อบรมสัมมนา (Training)</button>
     </div>
 
-    <!-- ส่วนเสริมข้อมูลโปรไฟล์: เป้าหมาย, การศึกษา, ทักษะ -->
+    <!-- 3. กล่องเป้าหมาย, การศึกษา, ทักษะ -->
     <div class="info-grid" id="profileInfo">
         <div class="info-box">
             <h2>🚀 เป้าหมาย (Career Interest)</h2>
@@ -345,9 +345,9 @@
         </div>
     </div>
 
-    <!-- พื้นที่แสดงการ์ดใบประกาศและกิจกรรม -->
+    <!-- 4. การ์ดผลงานและใบประกาศ -->
     <div class="gallery">
-        <!-- ใบที่ 1: ใบประกาศ Networking Basics -->
+        <!-- หมวด Training: ใบประกาศ Networking Basics -->
         <div class="card item training" onclick="openModal('Screenshot (395).png')">
             <img src="Screenshot (395).png" alt="Networking Basics Certificate">
             <div class="card-body">
@@ -357,7 +357,7 @@
             </div>
         </div>
 
-        <!-- ใบที่ 2: กิจกรรม (ข้อความล้วน ไม่มีรูป) -->
+        <!-- หมวด Activities: กิจกรรมสอน AI (ข้อความล้วน ไม่มีรูป) -->
         <div class="card item activity" style="cursor: default;">
             <div class="card-body">
                 <span class="badge">Activities</span>
@@ -368,7 +368,7 @@
     </div>
 </div>
 
-<!-- หน้าต่างขยายรูปเดิม -->
+<!-- หน้าต่างขยายรูปเต็มจอ -->
 <div class="modal" id="imageModal" onclick="closeModal()">
     <span class="close-modal">&times;</span>
     <img id="modalImg" src="" alt="Certificate Preview">
@@ -397,13 +397,14 @@
         }
         btnElement.classList.add('active');
 
-        // แสดงกล่องเป้าหมาย/การศึกษา/ทักษะ เฉพาะตอนกดปุ่ม "ทั้งหมด (All)"
+        // กด All แสดงกล่องข้อมูลส่วนตัว, กดหมวดอื่นซ่อนกล่องข้อมูลส่วนตัว
         if (category === 'all') {
             profileInfo.style.display = 'grid';
         } else {
             profileInfo.style.display = 'none';
         }
 
+        // แสดงเฉพาะการ์ดที่ตรงกับหมวดหมู่ที่เลือก
         for (let i = 0; i < items.length; i++) {
             if (category === 'all' || items[i].classList.contains(category)) {
                 items[i].style.display = 'block';
