@@ -3,394 +3,135 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nopphon Ruma (Bruce) - Developer Profile & Portfolio</title>
+    <title>Nopphon Ruma - Portfolio & Certificates</title>
     <style>
         :root {
-            --bg-main: #0b0f19;
-            --bg-card: #111827;
-            --bg-chip: #1f2937;
-            --text-main: #f3f4f6;
-            --text-sub: #9ca3af;
-            --accent: #3b82f6;
-            --accent-hover: #2563eb;
-            --border: #1f2937;
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-color: #2c3e50;
+            --subtext-color: #666666;
+            --primary-color: #2563eb;
+            --border-color: #e2e8f0;
+            --chip-bg: #eef2ff;
+            --chip-text: #1e40af;
+        }
+        [data-theme="dark"] {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-color: #f8fafc;
+            --subtext-color: #94a3b8;
+            --primary-color: #3b82f6;
+            --border-color: #334155;
+            --chip-bg: #334155;
+            --chip-text: #93c5fd;
         }
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: background-color 0.3s, color 0.3s;
         }
         body {
-            background-color: var(--bg-main);
-            color: var(--text-main);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            padding: 20px;
             line-height: 1.6;
-            padding: 30px 15px;
         }
         .container {
-            max-width: 1050px;
+            max-width: 1100px;
             margin: 0 auto;
         }
 
-        /* Hero / Profile Header */
-        .hero-card {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 30px;
-            display: flex;
-            align-items: center;
-            gap: 28px;
-            margin-bottom: 24px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
-        }
-        .profile-img {
-            width: 140px;
-            height: 140px;
-            border-radius: 14px;
-            object-fit: cover;
-            border: 2px solid #374151;
-            flex-shrink: 0;
-            background-color: #1f2937;
-        }
-        .hero-info h1 {
-            font-size: 1.75rem;
-            margin-bottom: 8px;
-            color: #ffffff;
-        }
-        .hero-subtitle {
-            color: var(--text-sub);
-            font-size: 1rem;
-            margin-bottom: 18px;
-        }
-        .social-buttons {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-        .btn-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background-color: var(--bg-chip);
-            color: var(--text-main);
-            text-decoration: none;
-            padding: 8px 16px;
-            border-radius: 8px;
-            font-size: 0.9rem;
-            font-weight: 500;
-            border: 1px solid #374151;
-            transition: 0.2s;
-        }
-        .btn-link:hover {
-            background-color: var(--accent);
-            border-color: var(--accent);
-            color: #fff;
-        }
-
-        /* 2-Column Main Grid */
-        .main-grid {
-            display: grid;
-            grid-template-columns: 2fr 1fr;
-            gap: 24px;
-            margin-bottom: 24px;
-        }
-        .section-card {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 26px;
-            margin-bottom: 24px;
-        }
-        .section-card:last-child {
-            margin-bottom: 0;
-        }
-        .section-title {
-            font-size: 1.2rem;
-            font-weight: 700;
-            margin-bottom: 14px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            color: #ffffff;
-        }
-        .section-text {
-            color: #d1d5db;
-            font-size: 0.98rem;
-        }
-
-        /* Skills Chips */
-        .skills-wrap {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-top: 10px;
-        }
-        .skill-chip {
-            background-color: var(--bg-chip);
-            color: #e5e7eb;
-            padding: 7px 14px;
-            border-radius: 8px;
-            font-size: 0.9rem;
-            font-weight: 500;
-            border: 1px solid #374151;
-        }
-
-        /* Education Timeline */
-        .edu-item {
-            border-left: 3px solid var(--accent);
-            padding-left: 15px;
-            margin-bottom: 16px;
-        }
-        .edu-item:last-child {
-            margin-bottom: 0;
-        }
-        .edu-school {
-            font-weight: 700;
-            font-size: 1.02rem;
-            color: #ffffff;
-        }
-        .edu-detail {
-            color: var(--text-sub);
-            font-size: 0.92rem;
-        }
-
-        /* Right Sidebar */
-        .about-quote {
-            font-style: italic;
-            color: var(--text-sub);
-            font-size: 0.95rem;
-            line-height: 1.7;
-        }
-        .quick-link-item {
+        /* Header เดิม + รูปโปรไฟล์ */
+        header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 10px 0;
-            border-bottom: 1px solid var(--border);
-            font-size: 0.92rem;
+            flex-wrap: wrap;
+            padding: 25px 0;
+            border-bottom: 2px solid var(--border-color);
+            margin-bottom: 25px;
+            gap: 20px;
         }
-        .quick-link-item:last-child {
-            border-bottom: none;
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
         }
-        .quick-link-item span {
-            font-weight: 600;
-            color: #e5e7eb;
+        .profile-pic {
+            width: 85px;
+            height: 85px;
+            border-radius: 14px;
+            object-fit: cover;
+            border: 2px solid var(--primary-color);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            flex-shrink: 0;
         }
-        .quick-link-item a {
-            color: var(--accent);
+        .header-title h1 {
+            font-size: 1.9rem;
+            margin-bottom: 4px;
+        }
+        .header-title p {
+            color: var(--subtext-color);
+            font-size: 0.95rem;
+        }
+        .github-link {
+            display: inline-block;
+            margin-top: 6px;
+            color: var(--primary-color);
             text-decoration: none;
-            word-break: break-all;
+            font-size: 0.9rem;
+            font-weight: 600;
         }
-        .quick-link-item a:hover {
+        .github-link:hover {
             text-decoration: underline;
         }
-
-        /* Certificates Section */
-        .cert-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 20px;
-            margin-top: 15px;
-        }
-        .cert-card {
-            background-color: #161f32;
-            border: 1px solid #28354d;
-            border-radius: 12px;
-            overflow: hidden;
-            cursor: pointer;
-            transition: transform 0.2s, border-color 0.2s;
-        }
-        .cert-card:hover {
-            transform: translateY(-4px);
-            border-color: var(--accent);
-        }
-        .cert-card img {
-            width: 100%;
-            height: 185px;
-            object-fit: cover;
-            background-color: #1f2937;
-        }
-        .cert-body {
-            padding: 15px;
-        }
-        .badge {
-            display: inline-block;
-            background-color: rgba(59, 130, 246, 0.15);
-            color: #60a5fa;
-            font-size: 0.75rem;
-            font-weight: 600;
-            padding: 3px 10px;
-            border-radius: 12px;
-            margin-bottom: 8px;
-        }
-        .cert-title {
-            font-size: 1.05rem;
-            font-weight: 700;
-            margin-bottom: 4px;
-            color: #ffffff;
-        }
-        .cert-desc {
-            font-size: 0.88rem;
-            color: var(--text-sub);
-        }
-
-        /* Modal Fullscreen Image */
-        .modal {
-            display: none;
-            position: fixed;
-            z-index: 999;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.88);
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
-        .modal img {
-            max-width: 92%;
-            max-height: 90%;
+        .theme-btn {
+            background: var(--card-bg);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            padding: 10px 18px;
             border-radius: 8px;
-        }
-        .close-modal {
-            position: absolute;
-            top: 20px;
-            right: 35px;
-            color: #fff;
-            font-size: 40px;
             cursor: pointer;
+            font-weight: 600;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .theme-btn:hover {
+            border-color: var(--primary-color);
         }
 
-        /* Responsive Mobile */
-        @media (max-width: 768px) {
-            .hero-card {
-                flex-direction: column;
-                text-align: center;
-            }
-            .social-buttons {
-                justify-content: center;
-            }
-            .main-grid {
-                grid-template-columns: 1fr;
-            }
+        /* ส่วนข้อมูลส่วนตัว (เป้าหมาย, การศึกษา, ทักษะ) */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
         }
-    </style>
-</head>
-<body>
-
-<div class="container">
-
-    <!-- ส่วนหัวโปรไฟล์ -->
-    <div class="hero-card">
-        <img src="me.jpg" alt="Nopphon Ruma" class="profile-img">
-        <div class="hero-info">
-            <h1>👋 สวัสดีครับ! ผม นพพล รุมา (Bruce)</h1>
-            <p class="hero-subtitle">นักศึกษาคณะวิทยาศาสตร์ สาขาเทคโนโลยีสารสนเทศ — มหาวิทยาลัยราชภัฏอุดรธานี (ชั้นปีที่ 4) • สนใจ Web Development</p>
-            <div class="social-buttons">
-                <a href="https://github.com/Nopphon142" target="_blank" class="btn-link">🐙 GitHub</a>
-                <a href="#certificates" class="btn-link">📜 ใบประกาศนียบัตร</a>
-            </div>
-        </div>
-    </div>
-
-    <!-- เนื้อหาหลัก 2 คอลัมน์ -->
-    <div class="main-grid">
-        
-        <!-- คอลัมน์ซ้าย -->
-        <div>
-            <!-- เป้าหมาย -->
-            <div class="section-card">
-                <h2 class="section-title">🚀 เป้าหมาย (Career Interest)</h2>
-                <p class="section-text">มุ่งมั่นพัฒนาทักษะด้าน <strong>Web Developer</strong> เพื่อสร้างเว็บไซต์และเว็บแอปพลิเคชันที่ใช้งานง่าย มีประสิทธิภาพ และตอบโจทย์ผู้ใช้งานจริง</p>
-            </div>
-
-            <!-- ทักษะ -->
-            <div class="section-card">
-                <h2 class="section-title">🧠 ทักษะ (Skills)</h2>
-                <div class="skills-wrap">
-                    <span class="skill-chip">PHP</span>
-                    <span class="skill-chip">HTML</span>
-                    <span class="skill-chip">CSS</span>
-                    <span class="skill-chip">VS Code</span>
-                    <span class="skill-chip">ChatGPT / Gemini</span>
-                </div>
-            </div>
-
-            <!-- ประวัติการศึกษา -->
-            <div class="section-card">
-                <h2 class="section-title">🎓 ประวัติการศึกษา (Education)</h2>
-                <div class="edu-item">
-                    <div class="edu-school">มหาวิทยาลัยราชภัฏอุดรธานี</div>
-                    <div class="edu-detail">คณะวิทยาศาสตร์ สาขาวิชาเทคโนโลยีสารสนเทศ (ชั้นปีที่ 4)</div>
-                </div>
-                <div class="edu-item">
-                    <div class="edu-school">โรงเรียนบึงกาฬ</div>
-                    <div class="edu-detail">ระดับมัธยมศึกษา</div>
-                </div>
-            </div>
-        </div>
-
-        <!-- คอลัมน์ขวา -->
-        <div>
-            <!-- About -->
-            <div class="section-card">
-                <h2 class="section-title">About</h2>
-                <p class="about-quote">
-                    Hello! I'm Nopphon Ruma (Bruce) — a 4th-year Information Technology student at Udon Thani Rajabhat University, passionate about Web Development (PHP, HTML, CSS) and building practical web solutions.
-                </p>
-            </div>
-
-            <!-- Quick Links -->
-            <div class="section-card">
-                <h2 class="section-title">Quick Links</h2>
-                <div class="quick-link-item">
-                    <span>GitHub</span>
-                    <a href="https://github.com/Nopphon142" target="_blank">github.com/Nopphon142</a>
-                </div>
-                <div class="quick-link-item">
-                    <span>Portfolio</span>
-                    <a href="https://nopphon142.github.io/profile/" target="_blank">nopphon142.github.io/profile</a>
-                </div>
-            </div>
-        </div>
-
-    </div>
-
-    <!-- ส่วนแสดงผลงานและใบประกาศนียบัตร -->
-    <div class="section-card" id="certificates">
-        <h2 class="section-title">📜 ใบประกาศนียบัตรและผลงาน (Certificates & Projects)</h2>
-        <div class="cert-grid">
-            <!-- ใบที่ 1 -->
-            <div class="cert-card" onclick="openModal('Screenshot (395).png')">
-                <img src="Screenshot (395).png" alt="Networking Basics Certificate">
-                <div class="cert-body">
-                    <span class="badge">Certificate</span>
-                    <h3 class="cert-title">Networking Basics</h3>
-                    <p class="cert-desc">Cisco Networking Academy (Completed: 28 Sep 2026)</p>
-                </div>
-            </div>
-        </div>
-    </div>
-
-</div>
-
-<!-- หน้าต่างขยายรูปเต็มจอ -->
-<div class="modal" id="imageModal" onclick="closeModal()">
-    <span class="close-modal">&times;</span>
-    <img id="modalImg" src="" alt="Certificate Preview">
-</div>
-
-<script>
-    function openModal(imgSrc) {
-        document.getElementById('modalImg').src = imgSrc;
-        document.getElementById('imageModal').style.display = 'flex';
-    }
-    function closeModal() {
-        document.getElementById('imageModal').style.display = 'none';
-    }
-</script>
-
-</body>
-</html>
+        .info-box {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.04);
+        }
+        .info-box h2 {
+            font-size: 1.05rem;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .info-box p {
+            font-size: 0.92rem;
+            color: var(--text-color);
+        }
+        .edu-list {
+            list-style: none;
+            font-size: 0.92rem;
+        }
+        .edu-list li {
+            margin-bottom: 8px;
+            padding-left: 12px;
+            border-left: 3px solid var(--primary
