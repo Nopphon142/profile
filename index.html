@@ -43,7 +43,7 @@
             margin: 0 auto;
         }
 
-        /* Header เดิม + รูปโปรไฟล์ */
+        /* Header เดิม + รูปโปรไฟล์ + ปุ่มติดต่อ */
         header {
             display: flex;
             justify-content: space-between;
@@ -60,8 +60,8 @@
             gap: 20px;
         }
         .profile-pic {
-            width: 85px;
-            height: 85px;
+            width: 95px;
+            height: 95px;
             border-radius: 14px;
             object-fit: cover;
             border: 2px solid var(--primary-color);
@@ -76,16 +76,30 @@
             color: var(--subtext-color);
             font-size: 0.95rem;
         }
-        .github-link {
-            display: inline-block;
-            margin-top: 6px;
-            color: var(--primary-color);
-            text-decoration: none;
-            font-size: 0.9rem;
-            font-weight: 600;
+        .contact-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
         }
-        .github-link:hover {
-            text-decoration: underline;
+        .contact-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 12px;
+            background: var(--card-bg);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        .contact-btn:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            transform: translateY(-1px);
         }
         .theme-btn {
             background: var(--card-bg);
@@ -272,14 +286,19 @@
 <body>
 
 <div class="container">
-    <!-- ส่วนหัวเดิม + รูปโปรไฟล์ -->
+    <!-- ส่วนหัวเดิม + รูปโปรไฟล์ + ช่องทางติดต่อ -->
     <header>
         <div class="header-left">
             <img src="me.jpg" alt="Nopphon Ruma" class="profile-pic">
             <div class="header-title">
                 <h1>Nopphon Ruma (Bruce)</h1>
                 <p>4th-Year Information Technology Student | Udon Thani Rajabhat University</p>
-                <a href="https://github.com/Nopphon142" target="_blank" class="github-link">🔗 GitHub: github.com/Nopphon142</a>
+                <div class="contact-links">
+                    <a href="mailto:66040233142@udru.ac.th" class="contact-btn">📧 Email</a>
+                    <a href="https://github.com/Nopphon142" target="_blank" class="contact-btn">🐙 GitHub</a>
+                    <a href="https://www.facebook.com/brus.li.930510/?locale=th_TH" target="_blank" class="contact-btn">📘 Facebook</a>
+                    <a href="https://www.instagram.com/seventeenyoungbruce/" target="_blank" class="contact-btn">📸 Instagram</a>
+                </div>
             </div>
         </div>
         <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">🌙 Dark Mode</button>
