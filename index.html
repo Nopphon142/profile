@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nopphon Ruma - Portfolio & Certificates</title>
+    <style>
+        :root {
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-color: #2c3e50;
+            --subtext-color: #666666;
+            --primary-color: #2563eb;
+            --border-color: #e2e8f0;
+        }
+        [data-theme="dark"] {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-color: #f8fafc;
+            --subtext-color: #94a3b8;
+            --primary-color: #3b82f6;
+            --border-color: #334155;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: var(--bg-color); color: var(--text-color); transition: 0.3s; padding: 20px; }
+        .container { max-width: 1000px; margin: 0 auto; }
+        
+        /* Header & Theme Toggle */
+        header { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--border-color); margin-bottom: 30px; flex-wrap: wrap; gap: 15px; }
+        .profile-info h1 { font-size: 1.8rem; }
+        .profile-info p { color: var(--subtext-color); margin-top: 5px; }
+        .theme-btn { background: var(--card-bg); color: var(--text-color); border: 1px solid var(--border-color); padding: 10px 16px; border-radius: 8px; cursor: pointer; font-weight: bold; }
+
+        /* Filter Modes */
+        .filter-buttons { display: flex; gap: 10px; margin-bottom: 25px; flex-wrap: wrap; }
+        .filter-btn { padding: 10px 20px; border: none; border-radius: 20px; background: var(--card-bg); color: var(--text-color); cursor: pointer; border: 1px solid var(--border-color); font-weight: 600; transition: 0.2s; }
+        .filter-btn.active, .filter-btn:hover { background: var(--primary-color); color: #fff; border-color: var(--primary-color); }
+
+        /* Gallery Grid */
+        .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+        .card { background: var(--card-bg); border-radius: 12px; overflow: hidden; border: 1px solid var(--border-color); box-shadow: 0 4px 6px rgba(0,0,0,0.05); transition: transform 0.2s; cursor: pointer; }
+        .card:hover { transform: translateY(-5px); }
+        .card img { width: 100%; height: 200px; object-fit: cover; background: #cbd5e1; }
+        .card-body { padding: 15px; }
+        .badge { display: inline-block; padding: 4px 10px; font-size: 0.75rem; border-radius: 12px; background: rgba(37, 99, 235, 0.1); color: var(--primary-color); font-weight: bold; margin-bottom: 8px; }
+        .card-title { font-size: 1.1rem; margin-bottom: 5px; }
+        .card-desc { font-size: 0.9rem; color: var(--subtext-color); }
+        .hide { display: none; }
+
+        /* Modal ขยายรูปเต็มจอ */
+        .modal { display: none; position: fixed; z-index: 999; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); justify-content: center; align-items: center; padding: 20px; }
+        .modal img { max-width: 90%; max-height: 90%; border-radius: 8px; }
+        .close-modal { position: absolute; top: 20px; right: 35px; color: #fff; font-size: 40px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="profile-info">
+            <h1>Nopphon Ruma (Bruce)</h1>
+            <p>4th-Year Information Technology Student | Udon Thani Rajabhat University</p>
+        </div>
+        <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">🌙 Dark Mode</button>
+    </header>
+
+    <!-- ปุ่มตัวเลือกหลายโหมด -->
+    <div class="filter-buttons">
+        <button class="filter-btn active" onclick="filterItems('all', this)">ทั้งหมด (All)</button>
+        <button class="filter-btn" onclick="filterItems('coding', this)">💻 ด้านเขียนโปรแกรม (Coding)</button>
+        <button class="filter-btn" onclick="filterItems('activity', this)">🏆 กิจกรรมและแข่งขัน (Activities)</button>
+        <button class="filter-btn" onclick="filterItems('training', this)">📚 อบรมสัมมนา (Training)</button>
+    </div>
+
+    <!-- พื้นที่แสดงการ์ดรูปใบประกาศ -->
+    <div class="gallery">
+        <!-- ใบที่ 1 (ใส่ชื่อไฟล์รูปที่คุณอัปโหลดไว้ให้แล้ว) -->
+        <div class="card item coding" onclick="openModal('Screenshot (395).png')">
+            <img src="Screenshot (395).png" alt="Certificate 1">
+            <div class="card-body">
+                <span class="badge">Coding</span>
+                <h3 class="card-title">ชื่อใบประกาศของคุณ</h3>
+                <p class="card-desc">คำอธิบายสั้นๆ เกี่ยวกับใบประกาศใบนี้</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- หน้าต่างขยายรูป -->
+<div class="modal" id="imageModal" onclick="closeModal()">
+    <span class="close-modal">&times;</span>
+    <img id="modalImg" src="">
+</div>
+
+<script>
+    function toggleTheme() {
+        const body = document.body;
+        const btn = document.getElementById('themeBtn');
+        if (body.getAttribute('data-theme') === 'dark') {
+            body.removeAttribute('data-theme');
+            btn.textContent = '🌙 Dark Mode';
+        } else {
+            body.setAttribute('data-theme', 'dark');
+            btn.textContent = '☀️ Light Mode';
+        }
+    }
+
+    function filterItems(category, btnElement) {
+        document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+        btnElement.classList.add('active');
+
+        document.querySelectorAll('.item').forEach(item => {
+            if (category === 'all' || item.classList.contains(category)) {
+                item.classList.remove('hide');
+            } else {
+                item.classList.add('hide');
+            }
+        });
+    }
+
+    function openModal(imgSrc) {
+        document.getElementById('modalImg').src = imgSrc;
+        document.getElementById('imageModal').style.display = 'flex';
+    }
+    function closeModal() {
+        document.getElementById('imageModal').style.display = 'none';
+    }
+</script>
+
+</body>
+</html>
