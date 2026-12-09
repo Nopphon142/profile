@@ -115,7 +115,7 @@
             border-color: var(--primary-color);
         }
 
-        /* แถบปุ่มกรองหมวดหมู่ (อยู่ด้านบนสุดเหนือกล่องเป้าหมาย/การศึกษา/ทักษะ) */
+        /* แถบปุ่มกรองหมวดหมู่ */
         .filter-buttons {
             display: flex;
             gap: 10px;
@@ -139,7 +139,7 @@
             border-color: var(--primary-color);
         }
 
-        /* ส่วนข้อมูลส่วนตัว (เป้าหมาย, การศึกษา, ทักษะ) */
+        /* แถวบน: เป้าหมาย, การศึกษา, ทักษะ */
         .info-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -197,7 +197,7 @@
             font-weight: 600;
         }
 
-        /* การ์ดใบประกาศและกิจกรรม */
+        /* แถวล่าง: การ์ดใบประกาศและกิจกรรม */
         .gallery {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -224,7 +224,7 @@
             background-color: #e2e8f0;
         }
         .card-body {
-            padding: 18px;
+            padding: 20px;
         }
         .badge {
             display: inline-block;
@@ -239,10 +239,10 @@
         .card-title {
             font-size: 1.1rem;
             font-weight: 700;
-            margin-bottom: 6px;
+            margin-bottom: 8px;
         }
         .card-desc {
-            font-size: 0.9rem;
+            font-size: 0.92rem;
             color: var(--subtext-color);
         }
 
@@ -304,7 +304,7 @@
         <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">🌙 Dark Mode</button>
     </header>
 
-    <!-- 2. แถบปุ่มกรองหมวดหมู่ (วางบนสุดเหนือกล่องเป้าหมาย/การศึกษา/ทักษะ) -->
+    <!-- 2. แถบปุ่มกรองหมวดหมู่ -->
     <div class="filter-buttons">
         <button class="filter-btn active" onclick="filterSelection('all', this)">ทั้งหมด (All)</button>
         <button class="filter-btn" onclick="filterSelection('coding', this)">💻 ด้านเขียนโปรแกรม (Coding)</button>
@@ -312,14 +312,16 @@
         <button class="filter-btn" onclick="filterSelection('training', this)">📚 อบรมสัมมนา (Training)</button>
     </div>
 
-    <!-- 3. กล่องเป้าหมาย, การศึกษา, ทักษะ -->
-    <div class="info-grid" id="profileInfo">
-        <div class="info-box">
+    <!-- 3. แถวบน: เป้าหมาย, การศึกษา, ทักษะ -->
+    <div class="info-grid" id="infoGrid">
+        <!-- กล่อง 1: เป้าหมาย (แสดงใน All และ Coding) -->
+        <div class="info-box item coding">
             <h2>🚀 เป้าหมาย (Career Interest)</h2>
             <p>มุ่งมั่นพัฒนาทักษะด้าน <strong>Web Developer</strong> เพื่อสร้างสรรค์เว็บไซต์และระบบงานที่ใช้งานง่ายและตอบโจทย์ผู้ใช้งานจริง</p>
         </div>
 
-        <div class="info-box">
+        <!-- กล่อง 2: การศึกษา (แสดงเฉพาะใน All) -->
+        <div class="info-box item edu-only">
             <h2>🎓 การศึกษา (Education)</h2>
             <ul class="edu-list">
                 <li>
@@ -333,7 +335,8 @@
             </ul>
         </div>
 
-        <div class="info-box">
+        <!-- กล่อง 3: ทักษะ (แสดงใน All และ Coding) -->
+        <div class="info-box item coding">
             <h2>💻 ทักษะ (Skills)</h2>
             <div class="skill-tags">
                 <span class="skill-tag">PHP</span>
@@ -345,7 +348,7 @@
         </div>
     </div>
 
-    <!-- 4. การ์ดผลงานและใบประกาศ -->
+    <!-- 4. แถวล่าง: การ์ดใบประกาศและกิจกรรม -->
     <div class="gallery">
         <!-- หมวด Training: ใบประกาศ Networking Basics -->
         <div class="card item training" onclick="openModal('Screenshot (395).png')">
@@ -357,19 +360,12 @@
             </div>
         </div>
 
-        <!-- หมวด Activities: กิจกรรมสอน AI (ข้อความล้วน ไม่มีรูป) -->
+        <!-- หมวด Activities: กิจกรรมสอน AI -->
         <div class="card item activity" style="cursor: default;">
             <div class="card-body">
                 <span class="badge">Activities</span>
                 <h3 class="card-title">สอนนักเรียนใช้ AI หาความรู้และสร้างเกม</h3>
                 <p class="card-desc">วิทยากรอาสาถ่ายทอดความรู้และแนะนำการใช้เครื่องมือ AI เพื่อการสืบค้นหาข้อมูลและการสร้างเกมเบื้องต้นให้กับนักเรียน</p>
-            </div>
-        </div><!-- หมวด Coding: ผลงานเขียนโปรแกรม -->
-        <div class="card item coding" style="cursor: default;">
-            <div class="card-body">
-                <span class="badge">Coding</span>
-                <h3 class="card-title">Personal Web Portfolio</h3>
-                <p class="card-desc">พัฒนาเว็บไซต์พอร์ตโฟลิโอส่วนตัวด้วย HTML, CSS และ JavaScript รองรับระบบ Dark Mode และการคัดกรองหมวดหมู่ผลงาน</p>
             </div>
         </div>
     </div>
@@ -397,27 +393,27 @@
     function filterSelection(category, btnElement) {
         const items = document.getElementsByClassName('item');
         const btns = document.getElementsByClassName('filter-btn');
-        const profileInfo = document.getElementById('profileInfo');
+        const infoGrid = document.getElementById('infoGrid');
         
         for (let b of btns) {
             b.classList.remove('active');
         }
         btnElement.classList.add('active');
 
-        // กด All แสดงกล่องข้อมูลส่วนตัว, กดหมวดอื่นซ่อนกล่องข้อมูลส่วนตัว
-        if (category === 'all') {
-            profileInfo.style.display = 'grid';
-        } else {
-            profileInfo.style.display = 'none';
-        }
-
-        // แสดงเฉพาะการ์ดที่ตรงกับหมวดหมู่ที่เลือก
+        // แสดงเฉพาะรายการที่ตรงกับหมวดหมู่ที่เลือก
         for (let i = 0; i < items.length; i++) {
             if (category === 'all' || items[i].classList.contains(category)) {
                 items[i].style.display = 'block';
             } else {
                 items[i].style.display = 'none';
             }
+        }
+
+        // ซ่อนพื้นที่แถวบนเมื่อเลือก Activities หรือ Training เพื่อไม่ให้เว้นช่องว่างด้านบน
+        if (category === 'all' || category === 'coding') {
+            infoGrid.style.display = 'grid';
+        } else {
+            infoGrid.style.display = 'none';
         }
     }
 
