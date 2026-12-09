@@ -239,4 +239,158 @@
         .modal {
             display: none;
             position: fixed;
-            z
+            z-index: 999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.88);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .modal img {
+            max-width: 92%;
+            max-height: 90%;
+            border-radius: 8px;
+        }
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 35px;
+            color: #fff;
+            font-size: 40px;
+            cursor: pointer;
+        }
+
+        /* Responsive Mobile */
+        @media (max-width: 768px) {
+            .hero-card {
+                flex-direction: column;
+                text-align: center;
+            }
+            .social-buttons {
+                justify-content: center;
+            }
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- ส่วนหัวโปรไฟล์ -->
+    <div class="hero-card">
+        <img src="me.jpg" alt="Nopphon Ruma" class="profile-img">
+        <div class="hero-info">
+            <h1>👋 สวัสดีครับ! ผม นพพล รุมา (Bruce)</h1>
+            <p class="hero-subtitle">นักศึกษาคณะวิทยาศาสตร์ สาขาเทคโนโลยีสารสนเทศ — มหาวิทยาลัยราชภัฏอุดรธานี (ชั้นปีที่ 4) • สนใจ Web Development</p>
+            <div class="social-buttons">
+                <a href="https://github.com/Nopphon142" target="_blank" class="btn-link">🐙 GitHub</a>
+                <a href="#certificates" class="btn-link">📜 ใบประกาศนียบัตร</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- เนื้อหาหลัก 2 คอลัมน์ -->
+    <div class="main-grid">
+        
+        <!-- คอลัมน์ซ้าย -->
+        <div>
+            <!-- เป้าหมาย -->
+            <div class="section-card">
+                <h2 class="section-title">🚀 เป้าหมาย (Career Interest)</h2>
+                <p class="section-text">มุ่งมั่นพัฒนาทักษะด้าน <strong>Web Developer</strong> เพื่อสร้างเว็บไซต์และเว็บแอปพลิเคชันที่ใช้งานง่าย มีประสิทธิภาพ และตอบโจทย์ผู้ใช้งานจริง</p>
+            </div>
+
+            <!-- ทักษะ -->
+            <div class="section-card">
+                <h2 class="section-title">🧠 ทักษะ (Skills)</h2>
+                <div class="skills-wrap">
+                    <span class="skill-chip">PHP</span>
+                    <span class="skill-chip">HTML</span>
+                    <span class="skill-chip">CSS</span>
+                    <span class="skill-chip">VS Code</span>
+                    <span class="skill-chip">ChatGPT / Gemini</span>
+                </div>
+            </div>
+
+            <!-- ประวัติการศึกษา -->
+            <div class="section-card">
+                <h2 class="section-title">🎓 ประวัติการศึกษา (Education)</h2>
+                <div class="edu-item">
+                    <div class="edu-school">มหาวิทยาลัยราชภัฏอุดรธานี</div>
+                    <div class="edu-detail">คณะวิทยาศาสตร์ สาขาวิชาเทคโนโลยีสารสนเทศ (ชั้นปีที่ 4)</div>
+                </div>
+                <div class="edu-item">
+                    <div class="edu-school">โรงเรียนบึงกาฬ</div>
+                    <div class="edu-detail">ระดับมัธยมศึกษา</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- คอลัมน์ขวา -->
+        <div>
+            <!-- About -->
+            <div class="section-card">
+                <h2 class="section-title">About</h2>
+                <p class="about-quote">
+                    Hello! I'm Nopphon Ruma (Bruce) — a 4th-year Information Technology student at Udon Thani Rajabhat University, passionate about Web Development (PHP, HTML, CSS) and building practical web solutions.
+                </p>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="section-card">
+                <h2 class="section-title">Quick Links</h2>
+                <div class="quick-link-item">
+                    <span>GitHub</span>
+                    <a href="https://github.com/Nopphon142" target="_blank">github.com/Nopphon142</a>
+                </div>
+                <div class="quick-link-item">
+                    <span>Portfolio</span>
+                    <a href="https://nopphon142.github.io/profile/" target="_blank">nopphon142.github.io/profile</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ส่วนแสดงผลงานและใบประกาศนียบัตร -->
+    <div class="section-card" id="certificates">
+        <h2 class="section-title">📜 ใบประกาศนียบัตรและผลงาน (Certificates & Projects)</h2>
+        <div class="cert-grid">
+            <!-- ใบที่ 1 -->
+            <div class="cert-card" onclick="openModal('Screenshot (395).png')">
+                <img src="Screenshot (395).png" alt="Networking Basics Certificate">
+                <div class="cert-body">
+                    <span class="badge">Certificate</span>
+                    <h3 class="cert-title">Networking Basics</h3>
+                    <p class="cert-desc">Cisco Networking Academy (Completed: 28 Sep 2026)</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- หน้าต่างขยายรูปเต็มจอ -->
+<div class="modal" id="imageModal" onclick="closeModal()">
+    <span class="close-modal">&times;</span>
+    <img id="modalImg" src="" alt="Certificate Preview">
+</div>
+
+<script>
+    function openModal(imgSrc) {
+        document.getElementById('modalImg').src = imgSrc;
+        document.getElementById('imageModal').style.display = 'flex';
+    }
+    function closeModal() {
+        document.getElementById('imageModal').style.display = 'none';
+    }
+</script>
+
+</body>
+</html>
