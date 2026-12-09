@@ -43,7 +43,7 @@
             margin: 0 auto;
         }
 
-        /* Header เดิม + รูปโปรไฟล์ + ปุ่มติดต่อ */
+        /* Header เดิม + รูปโปรไฟล์ + ช่องทางติดต่อ */
         header {
             display: flex;
             justify-content: space-between;
@@ -51,7 +51,7 @@
             flex-wrap: wrap;
             padding: 25px 0;
             border-bottom: 2px solid var(--border-color);
-            margin-bottom: 25px;
+            margin-bottom: 22px;
             gap: 20px;
         }
         .header-left {
@@ -115,12 +115,36 @@
             border-color: var(--primary-color);
         }
 
+        /* แถบปุ่มกรองหมวดหมู่ (ย้ายมาอยู่ด้านบนสุดใต้เส้นคั่น) */
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            padding: 8px 18px;
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--text-color);
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary-color);
+            color: #ffffff;
+            border-color: var(--primary-color);
+        }
+
         /* ส่วนข้อมูลส่วนตัว (เป้าหมาย, การศึกษา, ทักษะ) */
         .info-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 20px;
-            margin-bottom: 30px;
+            margin-bottom: 28px;
         }
         .info-box {
             background: var(--card-bg);
@@ -173,31 +197,7 @@
             font-weight: 600;
         }
 
-        /* แถบปุ่มกรองหมวดหมู่เดิม */
-        .filter-buttons {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 25px;
-            flex-wrap: wrap;
-        }
-        .filter-btn {
-            padding: 8px 18px;
-            border: 1px solid var(--border-color);
-            background: var(--card-bg);
-            color: var(--text-color);
-            border-radius: 20px;
-            cursor: pointer;
-            font-size: 0.9rem;
-            font-weight: 500;
-            transition: all 0.2s;
-        }
-        .filter-btn.active, .filter-btn:hover {
-            background: var(--primary-color);
-            color: #ffffff;
-            border-color: var(--primary-color);
-        }
-
-        /* การ์ดใบประกาศเดิม */
+        /* การ์ดใบประกาศและกิจกรรม */
         .gallery {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -304,8 +304,16 @@
         <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">🌙 Dark Mode</button>
     </header>
 
+    <!-- แถบปุ่มกรองหมวดหมู่ (ย้ายขึ้นมาอยู่เหนือกล่องเป้าหมาย การศึกษา ทักษะ) -->
+    <div class="filter-buttons">
+        <button class="filter-btn active" onclick="filterSelection('all', this)">ทั้งหมด (All)</button>
+        <button class="filter-btn" onclick="filterSelection('coding', this)">💻 ด้านเขียนโปรแกรม (Coding)</button>
+        <button class="filter-btn" onclick="filterSelection('activity', this)">🏆 กิจกรรมและแข่งขัน (Activities)</button>
+        <button class="filter-btn" onclick="filterSelection('training', this)">📚 อบรมสัมมนา (Training)</button>
+    </div>
+
     <!-- ส่วนเสริมข้อมูลโปรไฟล์: เป้าหมาย, การศึกษา, ทักษะ -->
-    <div class="info-grid">
+    <div class="info-grid" id="profileInfo">
         <div class="info-box">
             <h2>🚀 เป้าหมาย (Career Interest)</h2>
             <p>มุ่งมั่นพัฒนาทักษะด้าน <strong>Web Developer</strong> เพื่อสร้างสรรค์เว็บไซต์และระบบงานที่ใช้งานง่ายและตอบโจทย์ผู้ใช้งานจริง</p>
@@ -337,15 +345,7 @@
         </div>
     </div>
 
-    <!-- ปุ่มกรองหมวดหมู่เดิม -->
-    <div class="filter-buttons">
-        <button class="filter-btn active" onclick="filterSelection('all', this)">ทั้งหมด (All)</button>
-        <button class="filter-btn" onclick="filterSelection('coding', this)">💻 ด้านเขียนโปรแกรม (Coding)</button>
-        <button class="filter-btn" onclick="filterSelection('activity', this)">🏆 กิจกรรมและแข่งขัน (Activities)</button>
-        <button class="filter-btn" onclick="filterSelection('training', this)">📚 อบรมสัมมนา (Training)</button>
-    </div>
-
-   <!-- พื้นที่แสดงการ์ดใบประกาศและกิจกรรม -->
+    <!-- พื้นที่แสดงการ์ดใบประกาศและกิจกรรม -->
     <div class="gallery">
         <!-- ใบที่ 1: ใบประกาศ Networking Basics -->
         <div class="card item training" onclick="openModal('Screenshot (395).png')">
@@ -366,6 +366,7 @@
             </div>
         </div>
     </div>
+</div>
 
 <!-- หน้าต่างขยายรูปเดิม -->
 <div class="modal" id="imageModal" onclick="closeModal()">
@@ -389,11 +390,19 @@
     function filterSelection(category, btnElement) {
         const items = document.getElementsByClassName('item');
         const btns = document.getElementsByClassName('filter-btn');
+        const profileInfo = document.getElementById('profileInfo');
         
         for (let b of btns) {
             b.classList.remove('active');
         }
         btnElement.classList.add('active');
+
+        // แสดงกล่องเป้าหมาย/การศึกษา/ทักษะ เฉพาะตอนกดปุ่ม "ทั้งหมด (All)"
+        if (category === 'all') {
+            profileInfo.style.display = 'grid';
+        } else {
+            profileInfo.style.display = 'none';
+        }
 
         for (let i = 0; i < items.length; i++) {
             if (category === 'all' || items[i].classList.contains(category)) {
